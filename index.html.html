@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 課程推薦專家系統</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .question {
+      margin: 20px 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .result {
+      margin-top: 30px;
+      padding: 20px;
+      background: #eef2ff;
+      border-radius: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AI 課程推薦專家系統</h1>
+
+    <div class="question">
+      <label>你喜歡數學嗎？</label>
+      <select id="math">
+        <option value="yes">是</option>
+        <option value="no">否</option>
+      </select>
+    </div>
+
+    <div class="question">
+      <label>你喜歡程式設計嗎？</label>
+      <select id="coding">
+        <option value="yes">是</option>
+        <option value="no">否</option>
+      </select>
+    </div>
+
+    <div class="question">
+      <label>你對電子產品有興趣嗎？</label>
+      <select id="electronics">
+        <option value="yes">是</option>
+        <option value="no">否</option>
+      </select>
+    </div>
+
+    <div class="question">
+      <label>你喜歡分析資料嗎？</label>
+      <select id="data">
+        <option value="yes">是</option>
+        <option value="no">否</option>
+      </select>
+    </div>
+
+    <button onclick="analyze()">開始分析</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function analyze() {
+      const math = document.getElementById('math').value;
+      const coding = document.getElementById('coding').value;
+      const electronics = document.getElementById('electronics').value;
+      const data = document.getElementById('data').value;
+
+      let recommendation = '';
+
+      // 專家系統規則
+      if (math === 'yes' && coding === 'yes') {
+        recommendation = '推薦領域：人工智慧（AI）與機器學習';
+      }
+      else if (electronics === 'yes') {
+        recommendation = '推薦領域：嵌入式系統與電機工程';
+      }
+      else if (data === 'yes') {
+        recommendation = '推薦領域：資料科學與數據分析';
+      }
+      else {
+        recommendation = '推薦領域：基礎資訊科技與程式入門';
+      }
+
+      const resultBox = document.getElementById('result');
+      resultBox.style.display = 'block';
+      resultBox.innerHTML = `
+        <h2>分析結果</h2>
+        <p>${recommendation}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
